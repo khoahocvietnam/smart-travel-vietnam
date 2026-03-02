@@ -1,1 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Smart Travel Vietnam</title>
 
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<style>
+body { margin:0; display:flex; font-family:Arial; }
+#map { width:75%; height:100vh; }
+#sidebar {
+  width:25%;
+  padding:10px;
+  background:#f4f4f4;
+  overflow:auto;
+}
+.place {
+  background:white;
+  padding:8px;
+  margin:5px 0;
+  border-radius:5px;
+  cursor:pointer;
+}
+.place:hover { background:#ddd; }
+</style>
+</head>
+
+<body>
+
+<div id="sidebar">
+  <h2>Điểm Du Lịch</h2>
+  <div id="list"></div>
+</div>
+
+<div id="map"></div>
+
+<script>
+var map = L.map('map').setView([14.5,108.5], 6);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap contributors'
+}).addTo(map);
+
+const places = [
+
+  // Hà Nội
+  { name: "Hồ Gươm - Hà Nội", lat: 21.0285, lng: 105.8542 },
+  { name: "Lăng Bác - Hà Nội", lat: 21.0368, lng: 105.8342 },
+
+  // Đà Nẵng
+  { name: "Bà Nà Hills - Đà Nẵng", lat: 15.9955, lng: 107.9886 },
+  { name: "Cầu Rồng - Đà Nẵng", lat: 16.0615, lng: 108.2272 },
+
+  // TP.HCM
+  { name: "Nhà thờ Đức Bà - TP.HCM", lat: 10.7798, lng: 106.6990 },
+  { name: "Chợ Bến Thành - TP.HCM", lat: 10.7725, lng: 106.6980 },
+
+  // Vĩnh Long
+  { name: "Cù lao An Bình - Vĩnh Long", lat: 10.2500, lng: 105.9500 },
+
+  // Cà Mau
+  { name: "Mũi Cà Mau - Cà Mau", lat: 8.6272, lng: 104.7148 },
+
+  // Hoàng Sa
+  { name: "Quần đảo Hoàng Sa", lat: 16.5, lng: 112.0 },
+
+  // Trường Sa
+  { name: "Quần đảo Trường Sa", lat: 9.5, lng: 114.3 }
+];
+
+const listDiv = document.getElementById("list");
+
+places.forEach(place => {
+
+  const marker = L.marker([place.lat, place.lng])
+    .addTo(map)
+    .bindPopup("<b>" + place.name + "</b>");
+
+  const div = document.createElement("div");
+  div.className = "place";
+  div.innerText = place.name;
+
+  div.onclick = function(){
+    map.setView([place.lat, place.lng], 10);
+    marker.openPopup();
+  };
+
+  listDiv.appendChild(div);
+});
+</script>
+
+</body>
+</html>
